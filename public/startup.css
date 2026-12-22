@@ -1,0 +1,35 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.startup {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  background: linear-gradient(125deg, #ffae54, #ff903b 56%, #ed6a23);
+  animation: splash-out 1.25s ease-in both;
+}
+
+.mark {
+  display: block;
+  width: min(78%, 480px);
+  height: auto;
+  animation: mark-in 560ms cubic-bezier(.2, .85, .25, 1) both;
+}
+
+@keyframes mark-in {
+  from { opacity: 0; transform: translateY(.18em) scale(.88); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes splash-out {
+  0%, 73% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup { display: none; }
+}

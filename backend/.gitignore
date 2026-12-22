@@ -1,0 +1,8 @@
+node_modules/
+runtime/
+legacy-runtime/
+*.zip
+.env
+data/
+Pan-Servidor-Windows-x64-setup.exe
+.release-runtime/

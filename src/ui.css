@@ -1,0 +1,420 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-sidebar-primary-foreground: var(
+    --pan-sidebar-primary-foreground,
+    var(--color-primary-foreground)
+  );
+  --color-sidebar-primary: var(--pan-sidebar-primary, var(--color-primary));
+  --color-popover-foreground: var(
+    --pan-popover-foreground,
+    var(--color-foreground)
+  );
+  --color-popover: var(--pan-popover, var(--color-background));
+  --color-card-foreground: var(--pan-card-foreground, var(--color-foreground));
+  --color-card: var(--pan-card, var(--color-background));
+  --color-sidebar: var(--pan-sidebar, var(--color-background));
+  --color-sidebar-foreground: var(
+    --pan-sidebar-foreground,
+    var(--color-foreground)
+  );
+  --color-sidebar-accent: var(--pan-sidebar-accent, var(--color-accent));
+  --color-sidebar-accent-foreground: var(
+    --pan-sidebar-accent-foreground,
+    var(--color-accent-foreground)
+  );
+  --color-sidebar-border: var(--pan-sidebar-border, var(--color-border));
+  --color-sidebar-ring: var(--pan-sidebar-ring, var(--color-ring));
+}
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --font-ticket: "Courier New", monospace;
+  --color-background: #ffffff;
+  --color-foreground: #293c30;
+  --color-primary: #28664a;
+  --color-button-primary: #28664a;
+  --color-button-primary-foreground: #ffffff;
+  --color-button-primary-hover: #245c43;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #edf3e8;
+  --color-secondary-foreground: #344d2b;
+  --color-muted: #f1f5ed;
+  --color-muted-foreground: #68775f;
+  --color-accent: #edf3e8;
+  --color-accent-foreground: #293c30;
+  --color-warning: #fffbeb;
+  --color-warning-foreground: #78350f;
+  --color-warning-border: #fcd34d;
+  --color-destructive: #b42318;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #dfe6dc;
+  --color-input: #dfe6dc;
+  --color-ring: #7e9c6b;
+  --radius: 0.625rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-background: #151b17;
+  --color-foreground: #e5eee7;
+  --color-primary: #82c99b;
+  --color-button-primary: #38544f;
+  --color-button-primary-foreground: #ffffff;
+  --color-button-primary-hover: #324c47;
+  --color-primary-foreground: #102318;
+  --color-secondary: #29392f;
+  --color-secondary-foreground: #d7e8dc;
+  --color-muted: #222b25;
+  --color-muted-foreground: #a4b2a7;
+  --color-accent: #2b3c31;
+  --color-accent-foreground: #e5eee7;
+  --color-warning: #38280f;
+  --color-warning-foreground: #fde68a;
+  --color-warning-border: #8a621f;
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #39463d;
+  --color-input: #39463d;
+  --color-ring: #82c99b;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    @apply border-border;
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Paper metadata; application styles live in Tailwind utilities. */
+@page {
+  size: auto;
+  margin: 0;
+}
+
+.dark [data-sonner-toaster].pan-toaster {
+  color-scheme: dark;
+  --normal-bg: var(--color-popover);
+  --normal-text: var(--color-popover-foreground);
+  --normal-border: var(--color-border);
+  --success-bg: #102c22;
+  --success-text: #a7f3d0;
+  --success-border: #27523f;
+  --error-bg: #351c20;
+  --error-text: #fecaca;
+  --error-border: #71333a;
+}
+
+@utility pan-panel {
+  @apply min-w-0 rounded-xl border border-border bg-card text-card-foreground shadow-xs;
+}
+
+@utility pan-panel-body {
+  @apply p-4 md:p-5;
+}
+
+@utility pan-section-title {
+  @apply font-heading text-base font-semibold leading-snug tracking-tight;
+}
+
+@utility pan-section-nav-item {
+  @apply h-auto min-h-10 w-full justify-start gap-2.5 whitespace-normal px-3 py-2.5 text-left text-sm text-muted-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-secondary-foreground;
+}
+
+.barcode-print-sheet {
+  display: none;
+}
+
+@media print {
+  body.pan-printing-barcode > :not(.barcode-print-sheet) {
+    display: none !important;
+  }
+
+  body.pan-printing-barcode .barcode-print-sheet {
+    display: block;
+    width: 48mm;
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  body.pan-printing-barcode .barcode-print-sheet--batch {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 48mm);
+    gap: 2mm;
+    width: 100%;
+    padding: 4mm;
+    break-inside: auto;
+  }
+
+  .barcode-print-sheet--batch img {
+    break-inside: avoid;
+  }
+
+  .barcode-print-sheet img {
+    display: block;
+    width: 100%;
+  }
+}
+
+@utility settings-actions {
+  @apply mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4;
+}
+
+/* Punto de venta: el ancho útil cambia al abrir la barra lateral. */
+.pan-pos {
+  container: pos / inline-size;
+}
+.pan-pos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.pan-pos-grid > section {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.pan-pos-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+  padding: 0.375rem;
+  background: var(--color-muted);
+  border-radius: 1rem;
+}
+.pan-pos-modes button {
+  min-height: 2.6rem;
+  border-radius: 0.7rem;
+  padding-inline: 0.65rem;
+}
+.pan-pins {
+  display: flex;
+  gap: 0.5rem;
+  overflow: auto;
+  padding: 2px 2px 0.45rem;
+  scroll-snap-type: x proximity;
+}
+.pan-pins > div {
+  flex: none;
+  max-width: 12rem;
+  scroll-snap-align: start;
+  overflow-wrap: anywhere;
+}
+.pan-pins:empty {
+  display: none;
+}
+.pan-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.75rem), 1fr));
+  gap: 0.75rem;
+}
+.pan-product {
+  position: relative;
+  display: flex;
+  border-radius: 1rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 5px #00000005;
+}
+.pan-product[data-selected="true"] {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-card));
+}
+.pan-product-add {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+}
+.pan-product-add > span {
+  width: 100%;
+}
+.pan-product-add:disabled {
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+}
+.pan-product-add:not(:disabled):active {
+  background: var(--color-accent);
+}
+.pan-favorite {
+  position: absolute;
+  right: 0.25rem;
+  top: 0.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.8rem;
+  color: var(--color-muted-foreground);
+}
+.pan-favorite[aria-pressed="true"] {
+  color: var(--color-primary);
+}
+.pan-product button:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .pan-product:has(.pan-product-add:enabled:hover) {
+    border-color: var(--color-primary);
+  }
+  .pan-favorite:hover {
+    background: var(--color-secondary);
+  }
+}
+.pan-cart {
+  scroll-margin: 1rem;
+}
+.pan-cart-lines {
+  max-height: 55dvh;
+  overflow-wrap: anywhere;
+}
+.pan-pos-jump {
+  display: flex;
+  gap: 0.5rem;
+  position: sticky;
+  bottom: 0.5rem;
+  z-index: 10;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  margin-top: 0.75rem;
+  box-shadow: 0 3px 18px #0001;
+}
+.pan-pos-jump button {
+  min-height: 44px;
+  flex: auto;
+}
+.pan-pos[data-touch="true"]
+  :is(button, select, input, [data-slot="input-group"]) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.pan-pos[data-touch="true"] button {
+  min-width: 44px;
+}
+.pan-pos[data-touch="true"] .pan-number-pad button {
+  min-height: 56px;
+  font-size: 1.25rem;
+}
+.pan-pos[data-touch="true"] .pan-number-pad button:last-child {
+  font-size: 0.875rem;
+}
+.pan-pos[data-touch="true"] .pan-cart-lines :is(strong, b, span) {
+  font-size: 0.875rem;
+}
+.pan-pos[data-touch="true"] [data-checkout] {
+  min-height: 52px;
+  font-size: 1rem;
+}
+.pan-pos[data-touch="true"] .pan-products {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+}
+@container pos (min-width: 760px) {
+  .pan-pos-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 32%, 380px);
+  }
+  .pan-pos-grid > section:has(.pan-pos-modes) {
+    grid-column: 1;
+  }
+  .pan-cart {
+    position: sticky;
+    top: 0.75rem;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+  .pan-cart-lines {
+    min-height: 9rem;
+  }
+  .pan-pos-jump {
+    display: none;
+  }
+}
+@container pos (max-width:450px) {
+  .pan-pos-modes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pan-pos-modes button:last-child {
+    grid-column: 1/-1;
+  }
+  .pan-pos-jump button {
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+    white-space: normal;
+  }
+}
+body:has(.pan-pos[data-touch="true"])
+  [data-pos-dialog]
+  :is(button, input, select) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+body:has(.pan-pos[data-touch="true"]) [data-pos-dialog] button {
+  min-width: 44px;
+}
+body:has(.pan-pos[data-touch="true"]) [data-confirm-checkout] {
+  min-height: 52px;
+  font-size: 1rem;
+}
+.pan-pos .pan-cart-lines button {
+  touch-action: manipulation;
+}
+.pan-pos .pan-number-pad button {
+  padding-inline: 0.25rem;
+}
+.pan-pos .pan-number-pad button:last-child {
+  background: var(--color-button-primary);
+  color: var(--color-button-primary-foreground);
+}
+.pan-pos .pan-number-pad button:last-child:hover {
+  background: var(--color-button-primary-hover);
+}
+.pan-pos[data-touch="true"] .pan-cart-lines button {
+  min-width: 44px;
+}
+.pan-pos[data-touch="true"] .pan-cart-lines button:active {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+.pan-pos[data-touch="true"] .pan-pos-modes button {
+  font-size: 1rem;
+}
+.pan-pos[data-touch="true"] .pan-cart small {
+  font-size: 0.85rem;
+}
+.pan-pos .pan-cart [data-checkout] {
+  white-space: normal;
+}
+@container pos (max-width:450px) {
+  .pan-pos-grid button:not(.pan-product-add) {
+    white-space: normal;
+  }
+  .pan-pos-grid .pan-pos-modes button {
+    padding-inline: 0.25rem;
+  }
+  .pan-pos-grid .pan-number-pad button:last-child {
+    font-size: 0.8rem;
+  }
+}
+@container pos (max-width: 759.99px) {
+  .pan-pos-grid :is(button, input, select, .pan-number-pad) {
+    scroll-margin-block-end: 5.5rem;
+  }
+}

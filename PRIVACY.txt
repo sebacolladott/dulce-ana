@@ -1,0 +1,23 @@
+PAN · Política de privacidad
+Versión 1.0
+
+Desarrollador: Sebastián [Apellido].
+Contacto legal: [Correo del desarrollador pendiente de completar].
+
+1. Datos y finalidad
+PAN puede almacenar los datos que el negocio carga para operar, incluidos datos fiscales, nombres y documentos de clientes, información de contacto, productos, comprobantes, pagos, cajas, pedidos, reservas y cuentas de operadores. Los utiliza para administrar el negocio, generar comprobantes, imprimir, llevar registros, administrar accesos y recuperar información a partir de respaldos. El negocio define qué datos incorpora, quién puede acceder a ellos, por cuánto tiempo los conserva y qué obligaciones legales debe cumplir.
+
+2. Dónde se guardan
+Los datos operativos se guardan en una base SQLite de la PC que funciona como servidor de PAN. Si el negocio activa Red local, las otras terminales autorizadas consultan esa misma base a través de la red privada. El navegador o la app de escritorio guarda preferencias, un identificador de terminal y, según corresponda, el registro de aceptación de licencia. La fecha y versión de la aceptación quedan en ese perfil y no forman parte del respaldo comercial. Borrar el almacenamiento del perfil puede requerir una nueva aceptación.
+
+3. Respaldos, credenciales y conservación
+El negocio puede exportar copias y elegir otras ubicaciones de respaldo. Las copias que contienen información personal deben protegerse y eliminarse cuando corresponda según las obligaciones del negocio. Las credenciales fiscales cargadas desde PAN se guardan cifradas en la PC servidor y se excluyen del respaldo comercial JSON. Protegé la cuenta de Windows, las claves de acceso y las copias completas del equipo.
+
+4. Conexiones y destinatarios
+Cuando el negocio solicita facturación electrónica o consultas fiscales, PAN envía a ARCA los datos necesarios para esa operación. Cuando se configura un canal de actualizaciones, la app de escritorio se conecta a ese servicio para consultar o descargar versiones. La base comercial queda en el servidor que eligió el negocio. Los datos que el negocio exporta, imprime o comparte por su cuenta quedan bajo su administración y pueden llegar a los destinatarios que elija.
+
+5. Acceso, corrección y supresión
+Quien quiera solicitar acceso a sus datos o, cuando corresponda, su rectificación, actualización o supresión, puede dirigirse al negocio que los registró. Las obligaciones fiscales u otras obligaciones de conservación pueden restringir la supresión. En Argentina se pueden presentar reclamos ante la Agencia de Acceso a la Información Pública. Para consultas sobre el funcionamiento de PAN, usá el contacto legal indicado al comienzo.
+
+6. Cambios
+Las versiones vigentes de esta política y de la licencia se pueden consultar desde Configuración. Los cambios materiales en el tratamiento de datos se comunicarán de forma que el usuario pueda conocerlos antes de usar las funciones afectadas.

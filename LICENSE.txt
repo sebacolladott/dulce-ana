@@ -1,0 +1,27 @@
+PAN · Licencia de uso (EULA) y términos y condiciones
+Versión 1.0
+
+© 2026 Sebastián [Apellido]. Todos los derechos reservados.
+Titular y desarrollador: Sebastián [Apellido].
+Contacto legal: [Correo del desarrollador pendiente de completar].
+
+1. Permiso de uso
+PAN es software propietario. Esta licencia otorga un permiso no exclusivo para instalar y utilizar PAN en el negocio del usuario, incluidas las terminales que este habilite. Si alguien acepta en nombre de un negocio, debe contar con autorización para hacerlo. El permiso de uso no transfiere la titularidad del software, sus marcas ni su código.
+
+2. Restricciones y componentes de terceros
+Sin autorización escrita del titular, no está permitido copiar, modificar, redistribuir, sublicenciar ni revender PAN. Estas restricciones se aplican dentro de los límites de la ley y preservan las excepciones legales aplicables, incluida la copia de salvaguardia cuando corresponda. Los componentes de terceros conservan las condiciones de sus propias licencias. Estas restricciones no impiden exportar ni respaldar los datos del negocio que el usuario está autorizado a tratar.
+
+3. Reglas de uso y responsabilidades del usuario
+Usá PAN para operaciones lícitas y con la autorización del negocio. El negocio administra las cuentas y los permisos de sus operadores, protege las claves y certificados, mantiene sus equipos y verifica los datos ingresados, el arqueo, los comprobantes y sus respaldos. Antes de emitir comprobantes reales, verificá la configuración fiscal y el punto de venta. La disponibilidad de ARCA, la red y los dispositivos puede afectar las funciones que dependen de ellos.
+
+4. Funcionamiento y responsabilidad
+PAN facilita la gestión del negocio. El negocio conserva la obligación de revisar sus registros y cumplir las normas fiscales, comerciales y de protección de datos aplicables. Cuando se interrumpe una operación, verificá su estado antes de repetirla. Las limitaciones de funcionamiento se interpretan en el marco de la legislación aplicable. Nada de lo aquí previsto excluye garantías legales, limita responsabilidades que la ley no permite limitar ni implica renunciar a derechos irrenunciables del usuario.
+
+5. Actualizaciones
+El desarrollador puede publicar correcciones o nuevas versiones. En escritorio, cuando hay un canal configurado, PAN consulta la disponibilidad y solicita confirmación antes de instalar. Si una versión cambia las condiciones de uso, PAN mostrará la nueva licencia y pedirá aceptarla antes de usar esa versión. El negocio debe conservar sus respaldos y coordinar las actualizaciones del servidor y sus terminales.
+
+6. Aceptación y vigencia
+Para usar PAN hay que marcar la casilla de aceptación y confirmar. PAN registra la fecha y la versión de la licencia en el perfil de esta app o navegador. La aceptación no sustituye las autorizaciones requeridas para tratar los datos de clientes, empleados o terceros. Si no estás de acuerdo con la licencia, cerrá la aplicación. Podés consultar la licencia y la política de privacidad desde Configuración.
+
+7. Contacto
+Para consultas sobre el permiso de uso, la titularidad o estas condiciones, escribí al contacto legal indicado al comienzo.

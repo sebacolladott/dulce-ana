@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import net from 'node:net';
+import http from 'node:http';
+const freePort = () => new Promise(resolve=>{const s=net.createServer();s.listen(0,'127.0.0.1',()=>{const port=s.address().port;s.close(()=>resolve(port));});});
+test('stock opcional conserva movimientos históricos; LAN autentica y comparte ventas',async()=>{
+ const dir=await mkdtemp(path.join(os.tmpdir(),'pan-network-test-'));
+ const port=await freePort(),lanPort=await freePort();
+ let child;
+ const start=async()=>{
+  child=spawn(process.execPath,[process.env.PAN_TEST_BUNDLE?'runtime/server.cjs':'index.js'],{env:{...process.env,PAN_PORT:String(port),PAN_DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+  await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('error',reject);child.once('exit',code=>reject(Error(`Exit ${code}`)));});
+ };
+ const stop=()=>new Promise(resolve=>{child.once('exit',resolve);child.kill();});
+ const call=async(endpoint,body,{remote=false,key='',status=200,headers={}}={})=>{
+  const r=await fetch(`http://127.0.0.1:${remote?lanPort:port}/api${endpoint}`,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json','X-Pan-Client':'desktop','X-Pan-Key':key,...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});
+  assert.equal(r.status,status,await r.clone().text());return r.json();
+ };
+ const sale=(id,p,qty=1)=>({id,items:[{id:p.id,qty}],payment:'Efectivo',mode:'internal',type:11});
+ try {
+  await start();
+  const preflight=await fetch(`http://127.0.0.1:${port}/api/state`,{method:'OPTIONS',headers:{Origin:'http://tauri.localhost','Access-Control-Request-Headers':'x-pan-key,x-pan-client,content-type'}});
+  assert.equal(preflight.status,204);assert.match(preflight.headers.get('access-control-allow-headers'),/X-Pan-Key/);
+  const config=(await call('/state')).config;
+  const product=await call('/products',{name:'Sin existencias',sku:'OPT',price:1000,stock:0,vat:21});
+  await call('/shifts/open',{opening:0});
+  await call('/sales',sale('blocked-stock-sale',product),{status:400});
+  await call('/config',{...config,controlStock:false});
+  const first=await call('/sales',sale('untracked-sale-01',product,3));
+  assert.equal(first.lines[0].stockTracked,false);
+  await call('/config',{...config,controlStock:true});
+  await call(`/sales/${first.id}/refund`,{});
+  assert.equal((await call('/state')).products[0].stock,0);
+  await call('/products',{...product,stock:1});
+  const results=await Promise.all(['concurrent-sale-1','concurrent-sale-2'].map(id=>fetch(`http://127.0.0.1:${port}/api/sales`,{method:'POST',headers:{'Content-Type':'application/json','X-Pan-Client':'desktop'},body:JSON.stringify(sale(id,product))})));
+  assert.deepEqual(results.map(r=>r.status).sort(),[200,400]);
+  const tracked=await results.find(r=>r.status===200).json();
+  await call('/config',{...config,controlStock:false});
+  await call(`/sales/${tracked.id}/cancel`,{});
+  assert.equal((await call('/state')).products[0].stock,1);
+  let network=await call('/network',{enabled:true,port:lanPort});
+  assert.equal(network.enabled,true);
+  await call('/state',undefined,{remote:true,status:401});
+  await call('/state',undefined,{remote:true,key:'wrong',status:401});
+  const client={remote:true,key:network.key};
+  let remote=await call('/state',undefined,client);
+  assert.equal(remote.network.client,true);
+  assert.equal(remote.sales.length,(await call('/state')).sales.length);
+  assert.ok(!JSON.stringify(remote).includes(network.key));
+  await call('/state',undefined,{...client,headers:{Origin:'https://untrusted.example'},status:403});
+  const badHost=await new Promise(resolve=>{http.get({host:'127.0.0.1',port:lanPort,path:'/api/state',headers:{Host:'untrusted.example','X-Pan-Key':client.key,'X-Pan-Client':'desktop'}},res=>{res.resume();resolve(res.statusCode);});});
+  assert.equal(badHost,403);
+  const mixedCase = await fetch(`http://127.0.0.1:${lanPort}/API/state`,{headers:{'X-Pan-Client':'desktop'}});
+  assert.equal(mixedCase.status,401);
+  await call('/network/',{enabled:false},{...client,status:403});
+  await call('/arca/credentials/',{},{...client,status:403});
+  assert.equal((await call('/network',undefined,client)).key,undefined);
+  const remoteSale=await call('/sales',sale('remote-sale-001',product,4),client);
+  assert.equal((await call('/state')).sales[0].id,remoteSale.id);
+  assert.equal((await call('/state')).products[0].stock,1);
+  network=await call('/network',{enabled:true,rotate:true});
+  await call('/state',undefined,{...client,status:401});
+  client.key=network.key;
+  await stop();await start();
+  // Network listener starts immediately after the local listener.
+  await call('/state',undefined,client);
+  assert.equal((await call('/network')).key,network.key);
+  await call('/network',{enabled:false});
+  await assert.rejects(fetch(`http://127.0.0.1:${lanPort}/api/state`));
+ }finally{await stop();await rm(dir,{recursive:true,force:true});}
+});
