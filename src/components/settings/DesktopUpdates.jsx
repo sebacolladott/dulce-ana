@@ -60,7 +60,7 @@ export function useDesktopUpdates() {
 
 const messages = {
   checking: "Buscando actualizaciones…",
-  current: "Pan está actualizado.",
+  current: "Dulce Ana está actualizada.",
   unconfigured:
     "Esta instalación todavía no tiene un canal de actualizaciones configurado.",
   "check-error":
@@ -69,7 +69,7 @@ const messages = {
   "install-error":
     "No se pudo instalar la actualización. Podés volver a buscarla.",
   installed:
-    "Actualización instalada. Volvé a abrir Pan si la ventana se cierra.",
+    "Actualización instalada. Volvé a abrir Dulce Ana si la ventana se cierra.",
 };
 
 export function DesktopUpdates({ updates, operationInProgress }) {
@@ -80,12 +80,12 @@ export function DesktopUpdates({ updates, operationInProgress }) {
       <h2 className="pan-section-title">Buscar actualizaciones</h2>
       <p role="status" className="text-sm text-muted-foreground">
         {status === "available"
-          ? `Está disponible Pan ${version}.`
+          ? `Está disponible Dulce Ana ${version}.`
           : messages[status]}
       </p>
       {status === "available" && (
         <p className="text-sm">
-          Terminá la operación actual. Pan se cerrará para instalar la
+          Terminá la operación actual. Dulce Ana se cerrará para instalar la
           actualización.
         </p>
       )}

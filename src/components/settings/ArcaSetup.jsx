@@ -69,7 +69,7 @@ export default function ArcaSetup({
             <small className="text-xs">
               {verified
                 ? `Última prueba: ${new Date(verified).toLocaleString("es-AR")}`
-                : "Tu clave fiscal no se solicita ni se guarda en Pan."}
+                : "Tu clave fiscal no se solicita ni se guarda en Dulce Ana."}
             </small>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function ArcaSetup({
             {path === "new" && (
               <div className="my-3 rounded-lg border border-border bg-muted/40 p-3 [&_button]:mb-3 [&_button]:text-xs">
                 <p>
-                  Pan genera la clave privada en este equipo y una solicitud
+                  Dulce Ana genera la clave privada en este equipo y una solicitud
                   para presentar en ARCA.
                 </p>
                 <Button

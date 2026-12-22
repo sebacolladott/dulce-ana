@@ -34,7 +34,7 @@ pub fn start(app: AppHandle) -> Result<(), String> {
     let address = SocketAddr::from((Ipv4Addr::LOCALHOST, PORT));
     if TcpStream::connect_timeout(&address, Duration::from_millis(100)).is_ok() {
         return Err(format!(
-            "El puerto {PORT} está ocupado. Cerrá la instancia anterior de Pan y reintentá."
+            "El puerto {PORT} está ocupado. Cerrá la instancia anterior de Dulce Ana y reintentá."
         ));
     }
 
@@ -45,7 +45,7 @@ pub fn start(app: AppHandle) -> Result<(), String> {
         .create(true)
         .append(true)
         .open(data.join("backend.log"))
-        .map_err(|error| format!("No se pudo abrir el registro de Pan: {error}"))?;
+        .map_err(|error| format!("No se pudo abrir el registro de Dulce Ana: {error}"))?;
     let errors = log.try_clone().map_err(|error| error.to_string())?;
     let mut env_file = std::ffi::OsString::from("--env-file-if-exists=");
     env_file.push(working_dir.join(".env"));
@@ -62,7 +62,7 @@ pub fn start(app: AppHandle) -> Result<(), String> {
         .stdout(log)
         .stderr(errors)
         .spawn()
-        .map_err(|error| format!("No se pudo iniciar el servicio integrado de Pan: {error}"))?;
+        .map_err(|error| format!("No se pudo iniciar el servicio integrado de Dulce Ana: {error}"))?;
 
     let deadline = Instant::now() + Duration::from_secs(8);
     while Instant::now() < deadline {
@@ -72,7 +72,7 @@ pub fn start(app: AppHandle) -> Result<(), String> {
             .is_some()
         {
             return Err(
-                "El servicio integrado de Pan se cerró durante el arranque. Revisá backend.log."
+                "El servicio integrado de Dulce Ana se cerró durante el arranque. Revisá backend.log."
                     .into(),
             );
         }
@@ -83,14 +83,14 @@ pub fn start(app: AppHandle) -> Result<(), String> {
         thread::sleep(Duration::from_millis(50));
     }
     stop_child(child);
-    Err("El servicio integrado de Pan no respondió durante el arranque. Revisá backend.log.".into())
+    Err("El servicio integrado de Dulce Ana no respondió durante el arranque. Revisá backend.log.".into())
 }
 
 #[cfg(debug_assertions)]
 fn paths(_app: AppHandle) -> Result<(PathBuf, PathBuf, PathBuf, PathBuf, PathBuf), String> {
     let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .ok_or("No se encontró la carpeta de desarrollo de Pan.")?;
+        .ok_or("No se encontró la carpeta de desarrollo de Dulce Ana.")?;
     let data = std::env::var_os("PAN_DATA_DIR")
         .map(|directory| source.join(directory))
         .unwrap_or_else(|| source.join("data"));
@@ -108,7 +108,7 @@ fn paths(app: AppHandle) -> Result<(PathBuf, PathBuf, PathBuf, PathBuf, PathBuf)
     let runtime = app
         .path()
         .resolve("pan-backend", BaseDirectory::Resource)
-        .map_err(|error| format!("No se encontraron los archivos de Pan: {error}"))?;
+        .map_err(|error| format!("No se encontraron los archivos de Dulce Ana: {error}"))?;
     let data = match std::env::var_os("PAN_DATA_DIR") {
         Some(directory) => PathBuf::from(directory),
         None => app

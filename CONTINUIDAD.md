@@ -1,8 +1,8 @@
-# Continuidad y recuperación de Pan
+# Continuidad y recuperación de Dulce Ana
 
 ## Responsables y objetivos
 
-Designar un administrador responsable y un reemplazo con cuenta propia. Antes de habilitar el uso diario, acordar la pérdida máxima de datos tolerada (RPO) y el tiempo de recuperación aceptable (RTO). Pan no garantiza esos tiempos: hay que medirlos con el equipo y las copias reales.
+Designar un administrador responsable y un reemplazo con cuenta propia. Antes de habilitar el uso diario, acordar la pérdida máxima de datos tolerada (RPO) y el tiempo de recuperación aceptable (RTO). Dulce Ana no garantiza esos tiempos: hay que medirlos con el equipo y las copias reales.
 
 Configuración propuesta: copia automática cada 1 hora durante la operación, conservación de 30 copias principales y segunda ubicación en otro disco o equipo. La frecuencia existente no se cambia automáticamente. Si se utiliza la frecuencia de 24 horas, la pérdida potencial desde la última copia puede alcanzar ese intervalo; si una copia falla o el servidor está apagado, puede ser mayor. Consultar la fecha de la última copia confirmada, no solo la frecuencia configurada.
 
@@ -17,7 +17,7 @@ Configuración propuesta: copia automática cada 1 hora durante la operación, c
 
 ## Caída del servicio o pérdida de red
 
-- Mantener abierta la app Pan en el equipo principal mientras las demás terminales estén conectadas.
+- Mantener abierta la app Dulce Ana en el equipo principal mientras las demás terminales estén conectadas.
 - Las terminales esperan la reconexión. No desactivar el modo cliente ni comenzar a registrar operaciones en otra base para continuar la misma caja.
 - Si una venta perdió su respuesta, revisar Comprobantes y los pendientes antes de volver a cobrar. Un comprobante pendiente se consulta; no se vuelve a emitir a ciegas.
 - Revisar papel y cola de Windows antes de reimprimir. Un trabajo sin confirmar puede haber llegado a la impresora.
@@ -28,13 +28,13 @@ Configuración propuesta: copia automática cada 1 hora durante la operación, c
 1. Preservar los archivos actuales y resolver cualquier operación fiscal pendiente.
 2. Cerrar la caja y hacer que todas las terminales dejen de operar.
 3. Desde la PC servidor, revisar la copia en Respaldos; verificar negocio, fecha y cantidades. Usar la copia más reciente verificada.
-4. Confirmar RESTAURAR. Pan crea una copia de seguridad previa y cambia los datos dentro de una transacción. No admite perder o modificar facturas de producción autorizadas conocidas por la base actual.
+4. Confirmar RESTAURAR. Dulce Ana crea una copia de seguridad previa y cambia los datos dentro de una transacción. No admite perder o modificar facturas de producción autorizadas conocidas por la base actual.
 5. Recargar todas las terminales. Revisar últimos comprobantes, stock, caja, pedidos, numeración y conexión antes de reabrir el servicio.
 6. Si el resultado no es el esperado, conservar ambas copias y revisar la copia anterior a restaurar. No encadenar restauraciones sin comprobar el resultado.
 
 ## Base dañada o pérdida del servidor
 
-La comprobación de integridad detiene el arranque; no hay una sustitución automática por una copia antigua. Con el servidor detenido, preservar íntegramente la carpeta dañada en otra ubicación. Un administrador debe recuperar la copia completa más reciente en una PC de reemplazo aislada, o instalar una base nueva e importar el respaldo comercial revisado. En una base nueva, Pan no puede detectar comprobantes que no estaban en el respaldo: reconciliar las operaciones posteriores antes de volver a emitir.
+La comprobación de integridad detiene el arranque; no hay una sustitución automática por una copia antigua. Con el servidor detenido, preservar íntegramente la carpeta dañada en otra ubicación. Un administrador debe recuperar la copia completa más reciente en una PC de reemplazo aislada, o instalar una base nueva e importar el respaldo comercial revisado. En una base nueva, Dulce Ana no puede detectar comprobantes que no estaban en el respaldo: reconciliar las operaciones posteriores antes de volver a emitir.
 
 Los JSON comerciales no incluyen cuentas de usuario, PIN, certificados, clave LAN ni preferencias de impresora. Reconfigurarlos y verificar el punto de venta antes de volver a operar. Si se usa una copia completa, mantener una sola PC como servidor activo y confirmar qué terminales se conectan a ella. No tener dos servidores operando sobre copias divergentes de la misma caja.
 

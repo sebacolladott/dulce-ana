@@ -8,7 +8,7 @@ function ContinueToPan() {
   useEffect(() => {
     invoke("license_window_ready", { accepted: true }).catch(() =>
       setError(
-        "No se pudo abrir PAN. Cerrá esta ventana y volvé a abrir la app.",
+        "No se pudo abrir Dulce Ana. Cerrá esta ventana y volvé a abrir la app.",
       ),
     );
   }, []);

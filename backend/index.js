@@ -72,15 +72,15 @@ registerServerPanel(app,{get,all,directory,network});
 auth.routes(app);
 app.get('/api/continuity',(req,res)=>res.json(continuity.status()));
 app.post('/api/continuity/acknowledge',(req,res)=>res.json(continuity.acknowledge()));
-app.use('/api',(req,res,next)=>{if(req.method!=='GET'&&backups.epoch()&&req.headers['x-pan-epoch']!==backups.epoch())return res.status(409).json({error:'Se restauraron los datos. Cerrá y volvé a abrir Pan antes de continuar.'});next();});
+app.use('/api',(req,res,next)=>{if(req.method!=='GET'&&backups.epoch()&&req.headers['x-pan-epoch']!==backups.epoch())return res.status(409).json({error:'Se restauraron los datos. Cerrá y volvé a abrir Dulce Ana antes de continuar.'});next();});
 const operations=createOperations(app,{get,all,put,transaction,openShift});
 const mercadoPago=createMercadoPago({get,all,put,transaction,operations,directory,isClient:()=>desktopClient.state().enabled});
 app.get('/api/mercado-pago-settings',(req,res)=>{
-  if(req.panRemote)return res.status(403).json({error:'Configurá Mercado Pago desde Pan en el equipo principal.'});
+  if(req.panRemote)return res.status(403).json({error:'Configurá Mercado Pago desde Dulce Ana en el equipo principal.'});
   res.json(mercadoPago.settings());
 });
 app.post('/api/mercado-pago-settings',(req,res)=>{
-  if(req.panRemote)return res.status(403).json({error:'Configurá Mercado Pago desde Pan en el equipo principal.'});
+  if(req.panRemote)return res.status(403).json({error:'Configurá Mercado Pago desde Dulce Ana en el equipo principal.'});
   res.json(mercadoPago.configure(req.body));
 });
 app.post('/api/mercado-pago/:id/status',async(req,res)=>res.json(await mercadoPago.resume(req.params.id,req.panTerminal)));
@@ -277,7 +277,7 @@ app.post('/api/sales/:id/refund',async(req,res)=>{
   assert(!sale.fiscalRequested,'Resolvé la factura pendiente antes de devolver el cobro.');
   assert(req.body?.consultOnly!==true || sale.mercadoPago,'La venta no se cobró con Mercado Pago.');
   if(sale.mercadoPago && sale.refundId) return res.json(get('sale',sale.refundId));
-  if(sale.mercadoPago) assert(req.body?.items===undefined,'Mercado Pago admite una devolución total desde Pan.');
+  if(sale.mercadoPago) assert(req.body?.items===undefined,'Mercado Pago admite una devolución total desde Dulce Ana.');
   const shift=openShift(req.panTerminal);assert(shift,'Abrí la caja de esta terminal para registrar la devolución.');
   assert(!sale.refundId,'Esta venta ya fue devuelta.');
   const requested=req.body?.items===undefined?sale.lines.map(line=>({id:line.id,qty:line.qty,manual:line.manual})):req.body.items;
@@ -553,10 +553,10 @@ app.get('/api/export',(req,res)=>{
   assert(!emitting&&!mercadoPago.pending(),'Resolvé los cobros pendientes antes de exportar los datos.');
   res.json({version:2,exportedAt:new Date().toISOString(),cafe:cafe.state(),config:get('config','main'),ticket:get('ticket','internal'),ticketDesigns:ticketDesigns(),ticketPresets:all('ticketPreset'),products:all('product'),customers:all('customer'),sales:all('sale'),shifts:all('shift'),operations:Object.fromEntries(operationKinds.map(kind=>[kind,all(kind)]))});
 });
-app.use('/api',(req,res)=>res.status(404).json({error:'Función no disponible en este servidor. Reiniciá Pan con la versión actual.'}));
+app.use('/api',(req,res)=>res.status(404).json({error:'Función no disponible en este servidor. Reiniciá Dulce Ana con la versión actual.'}));
 app.use(express.static(path.resolve(process.env.PAN_STATIC_DIR||'dist')));
 app.use((err,req,res,next)=>{res.status(400).json({error:err.message||'No se pudo completar la operación.'});});
-const server=app.listen(Number(process.env.PAN_PORT||38473),'127.0.0.1',async()=>{if(!desktopClient.state().enabled)await network.start();mercadoPago.startPolling();backups.start();console.log('PAN listo en http://127.0.0.1:'+server.address().port);});
+const server=app.listen(Number(process.env.PAN_PORT||38473),'127.0.0.1',async()=>{if(!desktopClient.state().enabled)await network.start();mercadoPago.startPolling();backups.start();console.log('Dulce Ana lista en http://127.0.0.1:'+server.address().port);});
 let stopping=false;
 function shutdown(){if(stopping)return;stopping=true;backups.close();network.close();const polling=mercadoPago.stopPolling();server.close(async()=>{await polling;continuity.close();db.close();process.exit(0);});server.closeIdleConnections();}
 process.on('SIGTERM',shutdown);

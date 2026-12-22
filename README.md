@@ -1,4 +1,4 @@
-# Pan · Facturación y punto de venta
+# Dulce Ana · Facturación y punto de venta
 
 Aplicación local React + Tauri, servicio Node y base SQLite. Soporta catálogo, clientes, ventas internas, descuentos, stock, apertura/cierre de caja y solicitudes de CAE A/B/C por WSAA + WSFEv1.
 
@@ -6,13 +6,13 @@ Aplicación local React + Tauri, servicio Node y base SQLite. Soporta catálogo,
 
 ### Desarrollo
 
-Con Node 24 o posterior, ejecutá `npm ci` y `npm --prefix backend ci` en `pan/`. Iniciá Pan con `npm run tauri dev`. La ventana inicia el servicio de datos integrado. `npm test` usa datos temporales.
+Con Node 24 o posterior, ejecutá `npm ci` y `npm --prefix backend ci` en `pan/`. Iniciá Dulce Ana con `npm run tauri dev`. La ventana inicia el servicio de datos integrado. `npm test` usa datos temporales.
 
 ### Distribución en Windows
 
-Generá el instalador de Pan Gestión con `npm run tauri build -- --bundles nsis`. Incluye la interfaz y el servicio de datos. Pan conserva los datos en `%APPDATA%/com.usuario.pan/` y cierra el servicio al salir. Si venís de una instalación con arranque programado, deshabilitá la tarea **Pan Servidor** antes de abrir la app.
+Generá el instalador de Dulce Ana con `npm run tauri build -- --bundles nsis`. Incluye la interfaz y el servicio de datos. Dulce Ana conserva los datos en `%APPDATA%/com.usuario.pan/` y cierra el servicio al salir. Si venís de una instalación con arranque programado, deshabilitá la tarea **Pan Servidor** antes de abrir la app.
 
-Para compartir datos con otras PCs, activá **Configuración → Red local** y dejá Pan abierto en el equipo principal.
+Para compartir datos con otras PCs, activá **Configuración → Red local** y dejá Dulce Ana abierta en el equipo principal.
 
 ### Cobrar con Mercado Pago QR dinámico y Point
 
@@ -23,13 +23,13 @@ En el equipo principal, abrí **Configuración → Mercado Pago**. Activá cada 
 
 Los cambios se aplican al guardar. Si ya configuraste Mercado Pago por `.env`, esos valores siguen funcionando hasta que guardes cambios desde Configuración.
 
-Con la caja abierta y el modo **Venta interna**, elegí el medio en **Punto de venta** o al cobrar un pedido en **Cafetería** y confirmá el inicio del cobro. Pan muestra un QR por venta o envía el importe al lector. Si cerrás el diálogo, usá **Retomar cobro**. La venta se registra al verificar la acreditación. En el arqueo, el total por medio conserva su clasificación y el detalle Mercado Pago muestra cobros, reintegros y neto por canal. El cierre también incluye estos importes en el CSV.
+Con la caja abierta y el modo **Venta interna**, elegí el medio en **Punto de venta** o al cobrar un pedido en **Cafetería** y confirmá el inicio del cobro. Dulce Ana muestra un QR por venta o envía el importe al lector. Si cerrás el diálogo, usá **Retomar cobro**. La venta se registra al verificar la acreditación. En el arqueo, el total por medio conserva su clasificación y el detalle Mercado Pago muestra cobros, reintegros y neto por canal. El cierre también incluye estos importes en el CSV.
 
-Los cobros integrados se usan con un solo medio de pago. Para emitir una factura tras acreditar el pago, ARCA debe estar en producción. Si la factura queda pendiente, abrí Comprobantes y elegí Resolver factura. Para reintegrar un cobro, abrí **Comprobantes → Reintegrar con Mercado Pago**. Pan verifica la devolución total antes de registrarla en la caja abierta. Probá con credenciales de prueba en una instalación o carpeta de datos separada.
+Los cobros integrados se usan con un solo medio de pago. Para emitir una factura tras acreditar el pago, ARCA debe estar en producción. Si la factura queda pendiente, abrí Comprobantes y elegí Resolver factura. Para reintegrar un cobro, abrí **Comprobantes → Reintegrar con Mercado Pago**. Dulce Ana verifica la devolución total antes de registrarla en la caja abierta. Probá con credenciales de prueba en una instalación o carpeta de datos separada.
 
 ### Actualizaciones remotas de escritorio
 
-En una instalación con canal configurado, Pan consulta al arrancar y permite consultar manualmente desde **Configuración → Actualizaciones**. La instalación requiere confirmación y el paquete se verifica con la clave pública incluida en la app.
+En una instalación con canal configurado, Dulce Ana consulta al arrancar y permite consultar manualmente desde **Configuración → Actualizaciones**. La instalación requiere confirmación y el paquete se verifica con la clave pública incluida en la app.
 
 1. Generá una clave de firma fuera del proyecto con `npm run tauri -- signer generate --write-keys <ruta-privada>`. Guardá la clave privada y su contraseña en secretos del entorno de publicación. Conservá esa misma clave para futuras versiones.
 2. Elegí una URL HTTPS estable para `latest.json` y la URL HTTPS del instalador versionado. Podés usar archivos de GitHub Releases o un alojamiento HTTPS propio.
@@ -71,7 +71,7 @@ Documentación de referencia: [WSAA](https://www.arca.gob.ar/ws/documentacion/ws
 
 - **Operaciones del negocio** reúne proveedores, compras, ajustes, mermas, recetas, tandas y costos. En una compra se registra el costo unitario por producto. La producción descuenta insumos y suma el rendimiento de la receta, todo en la misma operación. El historial empieza a registrar movimientos desde esta versión.
 - **Costos y márgenes** muestra el precio final y un margen estimado con el costo unitario informado o calculado. Para tandas, el costo incluye los ingredientes con costo registrado.
-- En **Etiquetas y balanza** se imprimen hasta 100 copias de un EAN-13 y se configura el formato de balanza. Pan reconoce dos dígitos de prefijo, cinco de PLU, cinco de peso o importe y un verificador. Para códigos de importe, Pan deduce la cantidad usando el precio vigente del catálogo y verifica que el importe coincida antes del cobro.
+- En **Etiquetas y balanza** se imprimen hasta 100 copias de un EAN-13 y se configura el formato de balanza. Dulce Ana reconoce dos dígitos de prefijo, cinco de PLU, cinco de peso o importe y un verificador. Para códigos de importe, Dulce Ana deduce la cantidad usando el precio vigente del catálogo y verifica que el importe coincida antes del cobro.
 - En el punto de venta, seleccioná un cliente y **Cuenta corriente** como medio en una venta interna de mostrador. Indicá el vencimiento. Desde **Cuentas corrientes** podés consultar el saldo y registrar pagos parciales en una caja abierta.
 - **Caja** permite entradas, retiros y gastos en efectivo. Al cerrar, podés comparar importes esperados y contados por medio de pago y descargar el arqueo como CSV.
 - Actualizá la app y su servidor a la misma versión para habilitar estas funciones. Los nuevos registros se incluyen en los respaldos comerciales.
@@ -80,15 +80,15 @@ Documentación de referencia: [WSAA](https://www.arca.gob.ar/ws/documentacion/ws
 
 - Abrí **Caja** en cada terminal, elegí un nombre como Mostrador o Barra e ingresá el efectivo inicial. Cada una tiene su propio arqueo, movimientos y cierres. Una terminal se reconoce por el perfil del navegador o de la app instalada. Conservá ese perfil durante la jornada.
 - Al actualizar desde la caja compartida, usá **Continuar esa caja en esta terminal** en el puesto que mantendrá el efectivo anterior. Los comprobantes y el saldo quedan vinculados a esa misma jornada.
-- En Punto de venta o Cafetería, elegí **Mixto** y distribuí el total entre al menos dos medios. Pan emite un comprobante con el desglose y calcula el vuelto sobre la parte en efectivo. Las devoluciones y los reintegros fiscales de un cobro mixto se reparten entre los medios originales, hasta el saldo de cada uno.
+- En Punto de venta o Cafetería, elegí **Mixto** y distribuí el total entre al menos dos medios. Dulce Ana emite un comprobante con el desglose y calcula el vuelto sobre la parte en efectivo. Las devoluciones y los reintegros fiscales de un cobro mixto se reparten entre los medios originales, hasta el saldo de cada uno.
 - Actualizá el servidor y todas las terminales juntas. Las copias de seguridad conservan los turnos por terminal y el detalle de los pagos.
 
 ## Notas fiscales desde Comprobantes
 
-- En una factura ARCA autorizada, **NC** permite acreditar todo el saldo o seleccionar cantidades o importes por línea. Los créditos por cantidad pueden reponer stock cuando ARCA los autoriza; los créditos por importe conservan las existencias. Pan limita el acumulado al saldo original de cada línea y conserva sus importes de IVA.
+- En una factura ARCA autorizada, **NC** permite acreditar todo el saldo o seleccionar cantidades o importes por línea. Los créditos por cantidad pueden reponer stock cuando ARCA los autoriza; los créditos por importe conservan las existencias. Dulce Ana limita el acumulado al saldo original de cada línea y conserva sus importes de IVA.
 - **ND** registra un cargo con el motivo y el importe final. Para facturas A/B, elegí una alícuota de la factura asociada. Para C, el comprobante no discrimina IVA.
 - Con la caja abierta, elegí si corresponde registrar un reintegro o un cobro y seleccioná el medio usado. Si la nota solo corrige el comprobante, desactivá el movimiento. Homologación tiene efectos exclusivamente de prueba.
-- Si el resultado queda pendiente, usá **Consultar ARCA** en la nota. Pan mantiene el bloqueo de nuevas emisiones hasta resolverlo.
+- Si el resultado queda pendiente, usá **Consultar ARCA** en la nota. Dulce Ana mantiene el bloqueo de nuevas emisiones hasta resolverlo.
 
 ## Alcance y límites
 
@@ -155,9 +155,9 @@ En Configuración → Datos del negocio, **Controlar stock al vender** permite e
 Cada línea guarda si descontó stock. Una devolución, anulación o nota de crédito respeta la operación original aunque luego se cambie la opción. Los comprobantes anteriores mantienen su comportamiento. Los accesos ARCA y Mi negocio de la barra lateral abren sus configuraciones.
 
 Para compartir el negocio entre computadoras:
-1. Iniciá el servidor independiente y abrí Pan en la PC que conservará la base. En **Configuración → Red local**, activá el servidor. El puerto inicial es 38477 y se puede cambiar.
-2. En las otras PCs de la misma red, abrí en el navegador una de las direcciones privadas mostradas (preferí la del Wi-Fi/Ethernet usado por esas PCs). Ingresá la clave mostrada en el servidor. No es necesario instalar Pan en los clientes ni copiar la base.
-3. Mantené el servidor de Pan en ejecución y la PC servidor encendida. Las terminales comparten productos, clientes y comprobantes; cada una abre y arquea su propia caja.
+1. Iniciá el servidor independiente y abrí Dulce Ana en la PC que conservará la base. En **Configuración → Red local**, activá el servidor. El puerto inicial es 38477 y se puede cambiar.
+2. En las otras PCs de la misma red, abrí en el navegador una de las direcciones privadas mostradas (preferí la del Wi-Fi/Ethernet usado por esas PCs). Ingresá la clave mostrada en el servidor. No es necesario instalar Dulce Ana en los clientes ni copiar la base.
+3. Mantené el servidor de Dulce Ana en ejecución y la PC servidor encendida. Las terminales comparten productos, clientes y comprobantes; cada una abre y arquea su propia caja.
 4. Si Windows bloquea el acceso, habilitá el puerto elegido solo en el perfil de red privada del firewall. Reservá la IP del servidor en el router. No se modifican automáticamente reglas del firewall.
 
 La configuración de red se conserva al reiniciar. Renovar la clave invalida el acceso de las otras sesiones; desactivar cierra el servidor LAN. La clave se conserva solo en la sesión de cada pestaña cliente y no se exporta en el respaldo. Los certificados ARCA y la administración de red se gestionan en la PC servidor. La impresión directa usa la impresora de esa PC; PDF/otra impresora usa el diálogo del cliente.
@@ -168,9 +168,9 @@ Validación: 12 pruebas automáticas, incluida venta simultánea con stock limit
 
 ## Apps instaladas como clientes (0.5.0)
 
-Instalá esta versión en las computadoras que usarán Pan. En la principal, activá **Configuración → Red local → Activar servidor local**. En las otras apps, abrí **Red local → Conectar esta app a otra PC**, ingresá la dirección HTTP/IP y la clave de la principal y pulsá **Conectar app al servidor**. El navegador sigue siendo una alternativa.
+Instalá esta versión en las computadoras que usarán Dulce Ana. En la principal, activá **Configuración → Red local → Activar servidor local**. En las otras apps, abrí **Red local → Conectar esta app a otra PC**, ingresá la dirección HTTP/IP y la clave de la principal y pulsá **Conectar app al servidor**. El navegador sigue siendo una alternativa.
 
-La app cliente guarda la conexión y la recupera al reiniciar. Todas sus operaciones y la impresión directa van al servidor; PDF/otra impresora abre el diálogo de ese cliente. Las computadoras comparten una sola caja. La PC principal debe estar encendida con Pan abierto.
+La app cliente guarda la conexión y la recupera al reiniciar. Todas sus operaciones y la impresión directa van al servidor; PDF/otra impresora abre el diálogo de ese cliente. Las computadoras comparten una sola caja. La PC principal debe estar encendida con Dulce Ana abierta.
 
 Los datos locales del cliente permanecen separados y no se migran ni se mezclan. **Volver a los datos de esta PC** desconecta el cliente. Cambiar de modo descarta el borrador de venta; no modifica operaciones guardadas. No se permite conectar como cliente mientras esta PC publica un servidor o tiene operaciones locales pendientes. Primero desactivá su servidor local y resolvé sus pendientes.
 
@@ -207,12 +207,12 @@ Desde **Administrar mesas** podés crear mesas, cambiar su sector y capacidad o 
 
 ## Respaldos y restauración (0.7.0)
 
-En **Configuración → Respaldos y restauración**, desde Pan en la **PC servidor**:
+En **Configuración → Respaldos y restauración**, desde Dulce Ana en la **PC servidor**:
 
 - **Crear respaldo ahora** guarda una copia local. En el historial, **Descargar** permite llevar el JSON a otro disco o equipo.
-- Las copias automáticas están habilitadas inicialmente cada 24 horas. Se puede elegir cada 1, 6 o 24 horas, carpeta absoluta de destino y conservación de 7 a 90 copias (30 por defecto). Se ejecutan mientras Pan está abierto; si estaban pendientes al cerrar, se realizan al volver a abrir. Las apps conectadas como clientes no respaldan su base local inactiva.
-- La carpeta inicial es `backups` dentro de la carpeta de datos de Pan. Las copias manuales y previas a restaurar no se eliminan por retención. El historial muestra las 200 copias más recientes; las demás permanecen en disco. Cambiar la carpeta no mueve los archivos anteriores.
-- **Revisar y restaurar** permite elegir una copia guardada. También se puede seleccionar un archivo JSON nuevo o una exportación anterior de Pan (versiones 1/2). El máximo es 50 MB. La revisión presenta negocio, fecha y cantidad de registros actuales y de la copia.
+- Las copias automáticas están habilitadas inicialmente cada 24 horas. Se puede elegir cada 1, 6 o 24 horas, carpeta absoluta de destino y conservación de 7 a 90 copias (30 por defecto). Se ejecutan mientras Dulce Ana está abierta; si estaban pendientes al cerrar, se realizan al volver a abrir. Las apps conectadas como clientes no respaldan su base local inactiva.
+- La carpeta inicial es `backups` dentro de la carpeta de datos de Dulce Ana. Las copias manuales y previas a restaurar no se eliminan por retención. El historial muestra las 200 copias más recientes; las demás permanecen en disco. Cambiar la carpeta no mueve los archivos anteriores.
+- **Revisar y restaurar** permite elegir una copia guardada. También se puede seleccionar un archivo JSON nuevo o una exportación anterior de Dulce Ana (versiones 1/2). El máximo es 50 MB. La revisión presenta negocio, fecha y cantidad de registros actuales y de la copia.
 - Para confirmar hay que escribir **RESTAURAR**. Se exige caja cerrada y ausencia de operaciones/comprobantes pendientes. Si alguien modifica datos después de la revisión, se exige revisarlos de nuevo. Si la copia previa no se puede guardar, no se restaura.
 - La restauración reemplaza los datos del negocio en una transacción SQLite. Si una escritura falla, se revierte la transacción. La copia anterior queda en el historial como **Antes de restaurar**, y puede revisarse/restaurarse con las mismas condiciones.
 - Una copia no puede eliminar ni modificar comprobantes fiscales de producción ya autorizados en la base actual. En ese caso se necesita una copia más reciente. Restaurar no modifica lo registrado en ARCA. Una copia proveniente de otra PC puede contener pendientes: se conservan para su conciliación.
@@ -220,7 +220,7 @@ En **Configuración → Respaldos y restauración**, desde Pan en la **PC servid
 
 Se respaldan configuración comercial, diseños de tickets, productos, clientes, ventas, cajas, mesas, pedidos, carta, adicionales, reservas y planos. **No se incluyen certificados/claves de ARCA, claves LAN, conexión del cliente ni configuración de impresoras.** Esas configuraciones se conservan en esta PC; en una nueva PC deben configurarse nuevamente. Se invalida la verificación guardada de ARCA para que se vuelva a comprobar la conexión.
 
-Los JSON no están cifrados y contienen datos comerciales y de clientes. La suma SHA-256 detecta corrupción accidental; no prueba quién creó el archivo. Guardá copias fuera del disco del servidor y usá archivos de origen conocido. No hay carga a la nube ni servicio de copias cuando Pan está cerrado. No es una copia integral del sistema operativo ni un reparador de archivos SQLite dañados.
+Los JSON no están cifrados y contienen datos comerciales y de clientes. La suma SHA-256 detecta corrupción accidental; no prueba quién creó el archivo. Guardá copias fuera del disco del servidor y usá archivos de origen conocido. No hay carga a la nube ni servicio de copias cuando Dulce Ana está cerrada. No es una copia integral del sistema operativo ni un reparador de archivos SQLite dañados.
 
 Validación: 21 pruebas automáticas con bases temporales. Incluyen restauración, recuperación de la copia previa, importación del formato anterior, checksum, referencias y tipos inválidos, conflicto tras revisión, caja abierta, bloqueo de terminales antiguas, acceso LAN denegado, retención automática, clientes excluidos, protección fiscal y rollback por fallo de escritura. Revisión visual completa de creación/revisión/confirmación/restauración e historial posterior. No se restauraron datos del negocio del usuario.
 

@@ -16,7 +16,7 @@ export function credentialsInfo(){const c=activeCredentials(),pending=read('arca
 }
 export function generateRequest(config){assert(validCuit(config.cuit),'Primero guardá un CUIT válido en Datos del negocio.');assert(text(config.name),'Completá la razón social.');
  const existing=read('arca-pending');if(existing?.cuit===config.cuit)return {csr:existing.csr,cuit:existing.cuit};
- const keys=forge.pki.rsa.generateKeyPair(2048),csr=forge.pki.createCertificationRequest();csr.publicKey=keys.publicKey;csr.setSubject([{name:'countryName',value:'AR'},{name:'organizationName',value:text(config.name)},{name:'commonName',value:'Pan Gestion'},{name:'serialNumber',value:`CUIT ${config.cuit}`}]);csr.sign(keys.privateKey,forge.md.sha256.create());
+ const keys=forge.pki.rsa.generateKeyPair(2048),csr=forge.pki.createCertificationRequest();csr.publicKey=keys.publicKey;csr.setSubject([{name:'countryName',value:'AR'},{name:'organizationName',value:text(config.name)},{name:'commonName',value:'Dulce Ana'},{name:'serialNumber',value:`CUIT ${config.cuit}`}]);csr.sign(keys.privateKey,forge.md.sha256.create());
  const pem=forge.pki.certificationRequestToPem(csr);write('arca-pending',{cuit:config.cuit,csr:pem,privateKey:forge.pki.privateKeyToPem(keys.privateKey)});return {csr:pem,cuit:config.cuit};
 }
 export function importCredentials(input,config){assert(['homologation','production'].includes(input.environment),'Elegí un ambiente válido.');assert(validCuit(config.cuit),'Completá el CUIT del negocio.');

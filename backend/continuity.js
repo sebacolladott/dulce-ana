@@ -36,7 +36,7 @@ export function createContinuity({ db, get, all, put, transaction }) {
   const integrity = db.prepare("PRAGMA quick_check").all();
   if (integrity.length !== 1 || Object.values(integrity[0])[0] !== "ok")
     throw Error(
-      "La base no superó la verificación de integridad. Conservá la carpeta de datos y recuperá una copia; Pan no la reemplazó.",
+      "La base no superó la verificación de integridad. Conservá la carpeta de datos y recuperá una copia; Dulce Ana no la reemplazó.",
     );
   const previous = get("continuity", "main");
   const startedAt = new Date().toISOString();

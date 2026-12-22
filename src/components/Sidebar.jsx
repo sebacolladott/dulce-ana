@@ -64,13 +64,13 @@ export default function AppSidebar() {
             <SidebarMenuButton
               size="lg"
               type="button"
-              aria-label="Inicio de Pan"
-              tooltip="Inicio de Pan"
+              aria-label="Inicio de Dulce Ana"
+              tooltip="Inicio de Dulce Ana"
               onClick={() => navigate(homePage)}
             >
               <PanMark className="size-8 group-data-[collapsible=icon]:size-7" />
               <span className="font-heading text-xl font-extrabold group-data-[collapsible=icon]:hidden">
-                Pan
+                Dulce Ana
               </span>
             </SidebarMenuButton>
           </SidebarMenuItem>

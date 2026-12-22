@@ -9,12 +9,12 @@ async fn start_local_server(app: tauri::AppHandle) -> Result<(), String> {
     {
         tauri::async_runtime::spawn_blocking(move || local_server::start(app))
             .await
-            .map_err(|_| "No se pudo iniciar Pan en esta PC.".to_string())?
+            .map_err(|_| "No se pudo iniciar Dulce Ana en esta PC.".to_string())?
     }
     #[cfg(not(windows))]
     {
         let _ = app;
-        Err("El arranque integrado de Pan está disponible en Windows.".to_string())
+        Err("El arranque integrado de Dulce Ana está disponible en Windows.".to_string())
     }
 }
 
@@ -58,7 +58,7 @@ fn advance_after_splash(app: &tauri::AppHandle) {
         "license",
         WebviewUrl::App("index.html?window=license".into()),
     )
-    .title("Licencia de uso de PAN")
+    .title("Licencia de uso de Dulce Ana")
     .inner_size(720.0, 600.0)
     .min_inner_size(400.0, 360.0)
     .center()
@@ -123,7 +123,7 @@ fn show_startup(app: &tauri::AppHandle) {
 
         let splash =
             WebviewWindowBuilder::new(app, "startup", WebviewUrl::App("startup.html".into()))
-                .title("Iniciando Pan")
+                .title("Iniciando Dulce Ana")
                 .inner_size(600.0, 300.0)
                 .center()
                 .decorations(false)
@@ -136,7 +136,7 @@ fn show_startup(app: &tauri::AppHandle) {
                 .build();
         if splash.is_ok() {
             let handle = app.clone();
-            // Reveal Pan even if the splash cannot signal that it finished.
+            // Reveal Dulce Ana even if the splash cannot signal that it finished.
             tauri::async_runtime::spawn_blocking(move || {
                 std::thread::sleep(std::time::Duration::from_secs(4));
                 advance_after_splash(&handle);
@@ -175,7 +175,7 @@ pub fn run() {
                 let handle = app.handle().clone();
                 tauri::async_runtime::spawn_blocking(move || {
                     if let Err(error) = local_server::start(handle) {
-                        eprintln!("No se pudo iniciar Pan automáticamente: {error}");
+                        eprintln!("No se pudo iniciar Dulce Ana automáticamente: {error}");
                     }
                 });
             }

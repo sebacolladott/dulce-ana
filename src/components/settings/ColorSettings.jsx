@@ -57,7 +57,7 @@ export default function ColorSettings() {
             setDraft(null);
           }}
         >
-          <option value="">Color personalizado de Pan</option>
+          <option value="">Color personalizado de Dulce Ana</option>
           {shadcnThemes.map(({ name, title }) => (
             <option key={name} value={name}>
               {title}

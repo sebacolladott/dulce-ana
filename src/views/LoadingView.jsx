@@ -12,7 +12,7 @@ export default function LoadingView() {
     <div className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-muted/40 text-muted-foreground [&>h2]:text-4xl [&>p]:text-sm">
       <h2 className="flex items-center gap-3 font-heading font-bold tracking-tight">
         <PanMark className="size-12" />
-        Pan
+        Dulce Ana
       </h2>
       {error ? (
         <>
@@ -44,7 +44,7 @@ export default function LoadingView() {
               </Button>
               <p className="text-xs">
                 La clave está en Configuración → Red local de la PC servidor.
-                Mantené el servidor de Pan en ejecución en esa computadora.
+                Mantené el servidor de Dulce Ana en ejecución en esa computadora.
               </p>
             </form>
           )}

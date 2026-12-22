@@ -21,7 +21,7 @@ if (!manifestLocation || !installerLocation || !publicKeyFile) {
   );
 }
 if (process.platform !== "win32" || process.arch !== "x64") {
-  throw new Error("Este comando genera el instalador de Pan para Windows x64.");
+  throw new Error("Este comando genera el instalador de Dulce Ana para Windows x64.");
 }
 const endpoint = httpsUrl(manifestLocation);
 const installerUrl = httpsUrl(installerLocation);

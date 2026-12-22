@@ -215,7 +215,7 @@ export default function ContinuitySettings() {
         <h3 className="pan-section-title">Ante una interrupción</h3>
         <ol className="list-decimal space-y-2 pl-5 text-sm">
           <li>
-            Comprobá la alimentación, la red y que el servidor de Pan siga en
+            Comprobá la alimentación, la red y que el servidor de Dulce Ana siga en
             ejecución. Las terminales deben esperar la reconexión.
           </li>
           <li>

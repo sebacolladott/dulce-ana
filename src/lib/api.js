@@ -38,7 +38,7 @@ export async function request(endpoint, body) {
   } catch {
     const error = new Error(
       body === undefined
-        ? "No se pudo contactar al servidor. Pan volverá a comprobar la conexión."
+        ? "No se pudo contactar al servidor. Dulce Ana volverá a comprobar la conexión."
         : "No se confirmó la respuesta del servidor. Revisá la operación al reconectar antes de repetirla.",
     );
     error.status = 503;
@@ -56,7 +56,7 @@ export async function request(endpoint, body) {
   if (endpoint === "/state") {
     if (dataEpoch !== undefined && dataEpoch !== (value.epoch || "")) {
       window.location.reload();
-      throw new Error("Se restauraron los datos. Recargando Pan…");
+      throw new Error("Se restauraron los datos. Recargando Dulce Ana…");
     }
     dataEpoch = value.epoch || "";
   }

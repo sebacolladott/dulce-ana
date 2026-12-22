@@ -26,8 +26,8 @@ const sectionDescriptions = {
   features:
     "Elegí qué funciones opcionales aparecen para tu usuario en este equipo.",
   negocio:
-    "Editá los datos comerciales y fiscales que usa Pan en tus comprobantes.",
-  appearance: "Elegí el tema y el color de Pan en este equipo.",
+    "Editá los datos comerciales y fiscales que usa Dulce Ana en tus comprobantes.",
+  appearance: "Elegí el tema y el color de Dulce Ana en este equipo.",
   connection:
     "Configurá el ambiente y el certificado para emitir comprobantes con ARCA.",
   printing: "Elegí las impresoras para tickets y comandas.",
@@ -43,8 +43,8 @@ const sectionDescriptions = {
     "Revisá el estado de los datos y las tareas pendientes después de una interrupción.",
   users:
     "Administrá el acceso por PIN, los roles y la actividad de los usuarios.",
-  updates: "Consultá e instalá nuevas versiones de Pan.",
-  legal: "Consultá la versión, la licencia y la política de privacidad de Pan.",
+  updates: "Consultá e instalá nuevas versiones de Dulce Ana.",
+  legal: "Consultá la versión, la licencia y la política de privacidad de Dulce Ana.",
 };
 
 export default function SettingsView({ updates }) {

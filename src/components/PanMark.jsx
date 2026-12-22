@@ -12,7 +12,7 @@ export default function PanMark({ className }) {
     >
       <AvatarImage src="/pan-isotipo.png" alt="" className="object-contain" />
       <AvatarFallback className="bg-transparent font-bold text-zinc-900">
-        P
+        DA
       </AvatarFallback>
     </Avatar>
   );

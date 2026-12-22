@@ -43,10 +43,10 @@ export default function AuthBoundary({ children }) {
       <div className="w-full max-w-sm space-y-5 rounded-xl border bg-background p-6 shadow-sm">
         <h1 className="flex items-center gap-3 font-heading text-3xl font-bold text-primary">
           <PanMark className="size-12" />
-          Pan
+          Dulce Ana
         </h1>
         <h2 className="text-lg font-semibold">
-          {status ? "Iniciar sesión" : error ? "Iniciar o conectar Pan" : "Conectando con Pan"}
+          {status ? "Iniciar sesión" : error ? "Iniciar o conectar Dulce Ana" : "Conectando con Dulce Ana"}
         </h2>
         {error && (
           <p role="alert" className="text-sm text-destructive">

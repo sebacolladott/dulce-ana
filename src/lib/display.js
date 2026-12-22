@@ -75,7 +75,7 @@ const settingsTabs = [
   ["continuity", "Continuidad y recuperación", ShieldCheck],
   ["users", "Usuarios y permisos", Users],
   ["updates", "Actualizaciones", Download],
-  ["legal", "Acerca de PAN y legal", Scale],
+  ["legal", "Acerca de Dulce Ana y legal", Scale],
 ];
 const labels = {
   internal: "Venta interna",

@@ -198,7 +198,7 @@ export default function BackupSettings() {
             </Field>
           </div>
           <p className="text-xs text-muted-foreground">
-            Si Pan estaba cerrado, la copia pendiente se realiza al abrirlo. Las
+            Si Dulce Ana estaba cerrada, la copia pendiente se realiza al abrirlo. Las
             copias manuales y previas a restaurar no se borran automáticamente.
             Cambiar de carpeta no mueve las copias anteriores.
           </p>
@@ -220,7 +220,7 @@ export default function BackupSettings() {
           <IconLabel icon={FileUp}>Restaurar desde un archivo</IconLabel>
         </h3>
         <p className="text-sm text-muted-foreground">
-          Admite respaldos nuevos y exportaciones JSON anteriores de Pan, hasta
+          Admite respaldos nuevos y exportaciones JSON anteriores de Dulce Ana, hasta
           50 MB. Primero se revisa el archivo; seleccionarlo no modifica datos.
         </p>
         <Input
@@ -413,7 +413,7 @@ export default function BackupSettings() {
               aplicación para trabajar con los datos restaurados.
             </p>
             <Button onClick={() => window.location.reload()}>
-              Recargar Pan
+              Recargar Dulce Ana
             </Button>
           </DialogContent>
         </Dialog>

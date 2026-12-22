@@ -24,7 +24,7 @@ export default function LicenseGate({ children }) {
       setAcceptance(acceptLicense());
     } catch {
       setError(
-        "PAN no pudo guardar la aceptación. Verificá que la app o el navegador pueda guardar datos y volvé a intentarlo.",
+        "Dulce Ana no pudo guardar la aceptación. Verificá que la app o el navegador pueda guardar datos y volvé a intentarlo.",
       );
     }
   }
@@ -41,7 +41,7 @@ export default function LicenseGate({ children }) {
           </span>
           <div>
             <h1 className="font-heading text-xl font-bold">
-              Licencia de uso de PAN
+              Licencia de uso de Dulce Ana
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               Leé la licencia {licenseVersion} y la política de privacidad antes
@@ -59,7 +59,7 @@ export default function LicenseGate({ children }) {
             onChange={(event) => setChecked(event.target.checked)}
           />
           <span>
-            Acepto la licencia de uso y los términos y condiciones de PAN. Leí
+            Acepto la licencia de uso y los términos y condiciones de Dulce Ana. Leí
             la política de privacidad.
           </span>
         </label>

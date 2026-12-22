@@ -154,7 +154,7 @@ export default function CheckoutDialog() {
       )}
       <p className="my-3 rounded-lg border border-border bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">
         {mercadoPago
-          ? "Pan registrará la venta cuando Mercado Pago confirme el importe."
+          ? "Dulce Ana registrará la venta cuando Mercado Pago confirme el importe."
           : onAccount
             ? "El importe queda pendiente en la cuenta del cliente. No se registra un cobro en caja."
             : mode === "internal"

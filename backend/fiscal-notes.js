@@ -60,7 +60,7 @@ export function creditLines(invoice, notes, body) {
   if (items === undefined) {
     assert(
       !notes.some((note) => note.status !== "rejected"),
-      "Ya hay créditos asociados. Actualizá Pan y seleccioná el saldo a acreditar.",
+      "Ya hay créditos asociados. Actualizá Dulce Ana y seleccioná el saldo a acreditar.",
     );
     items = balance.flatMap((line, index) =>
       line.total > 0 ? [{ index, qty: line.qty }] : [],

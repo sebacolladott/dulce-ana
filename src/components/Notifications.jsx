@@ -21,7 +21,7 @@ export default function Notifications({ updates }) {
           data.recovery.interrupted && data.recovery.backupError
             ? "Se detectó una interrupción y un problema con los respaldos."
             : data.recovery.interrupted
-              ? "Pan detectó una interrupción sin revisar."
+              ? "Dulce Ana detectó una interrupción sin revisar."
               : "Un respaldo necesita revisión.",
       });
     }
@@ -42,7 +42,7 @@ export default function Notifications({ updates }) {
     if (updates?.status === "available") {
       notices.push({
         tab: "updates",
-        title: `Pan ${updates.version} disponible`,
+        title: `Dulce Ana ${updates.version} disponible`,
         detail:
           "Revisá la nueva versión e instalala cuando termines de operar.",
       });

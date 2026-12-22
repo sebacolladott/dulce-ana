@@ -14,12 +14,13 @@ html, body {
 }
 
 .mark {
-  display: block;
+  display: flex; justify-content: center; align-items: center; gap: 4%; color: #261b15; font: 800 clamp(26px, 9vw, 56px) "Segoe UI", sans-serif; letter-spacing: -.045em;
   width: min(78%, 480px);
   height: auto;
   animation: mark-in 560ms cubic-bezier(.2, .85, .25, 1) both;
 }
 
+.mark img { width: 24%; }
 @keyframes mark-in {
   from { opacity: 0; transform: translateY(.18em) scale(.88); }
   to { opacity: 1; transform: none; }

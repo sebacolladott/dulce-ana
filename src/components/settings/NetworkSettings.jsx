@@ -49,7 +49,7 @@ export default function NetworkSettings() {
             servidor; PDF/otra impresora usa este equipo.
           </p>
           <p className="text-sm">
-            Para cambiar la clave o desactivar el acceso, usá Pan en la PC
+            Para cambiar la clave o desactivar el acceso, usá Dulce Ana en la PC
             servidor.
           </p>
         </>
@@ -62,7 +62,7 @@ export default function NetworkSettings() {
               Todas comparten la misma base de datos. Cada terminal abre y cierra su propia caja.
             </p>
             <p className="text-sm">
-              Mantené esta PC encendida y el servidor de Pan en ejecución. Usá
+              Mantené esta PC encendida y el servidor de Dulce Ana en ejecución. Usá
               una red privada de confianza: la conexión local es HTTP. No abras
               este puerto hacia Internet.
             </p>

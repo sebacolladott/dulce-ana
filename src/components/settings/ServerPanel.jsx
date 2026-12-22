@@ -126,7 +126,7 @@ export default function ServerPanel() {
             </h3>
             {s && (
               <p className="text-xs text-muted-foreground">
-                Pan {s.version} · {time(s.at)} ·{" "}
+                Dulce Ana {s.version} · {time(s.at)} ·{" "}
                 {error ? "Última lectura" : "Actualización cada 5 s"}
               </p>
             )}
@@ -195,7 +195,7 @@ export default function ServerPanel() {
                   </p>
                 )}
                 {mismatch > 0 && (
-                  <p>Terminales activas con otra versión de Pan: {mismatch}.</p>
+                  <p>Terminales activas con otra versión de Dulce Ana: {mismatch}.</p>
                 )}
                 {s.interrupted && (
                   <p>
@@ -286,7 +286,7 @@ export default function ServerPanel() {
               </div>
             ))}
             <p className="border-t bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
-              Se cuentan terminales de Pan, no equipos físicos. Activa si hubo
+              Se cuentan terminales de Dulce Ana, no equipos físicos. Activa si hubo
               una consulta en los últimos {s.activeSeconds} s. Las demás se
               muestran durante {s.recentMinutes} min o mientras tengan caja
               abierta. El historial de actividad se reinicia con el servidor.

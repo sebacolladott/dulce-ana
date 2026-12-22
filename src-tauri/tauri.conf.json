@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Pan Gestión",
+  "productName": "Dulce Ana",
   "version": "0.24.0",
   "identifier": "com.usuario.pan",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Pan · Facturación y punto de venta",
+        "title": "Dulce Ana · Facturación y punto de venta",
         "visible": false,
         "width": 1440,
         "height": 940,

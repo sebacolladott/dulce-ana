@@ -188,7 +188,7 @@ export function createMercadoPago({
   ) {
     assert(
       configFor(channel).token,
-      "Configurá Mercado Pago en el equipo principal de Pan.",
+      "Configurá Mercado Pago en el equipo principal de Dulce Ana.",
     );
     const response = await fetchOrder(
       "https://api.mercadopago.com/v1/orders" + path,
@@ -262,7 +262,7 @@ export function createMercadoPago({
         !method
       ) {
         next.message =
-          "El pago requiere revisión en Mercado Pago. Pan todavía no registró la venta.";
+          "El pago requiere revisión en Mercado Pago. Dulce Ana todavía no registró la venta.";
         put(kind, next);
         return next;
       }
@@ -325,7 +325,7 @@ export function createMercadoPago({
               ...(channel === "qr"
                 ? {
                     total_amount: amount,
-                    description: "Venta Pan",
+                    description: "Venta Dulce Ana",
                     config: {
                       qr: { external_pos_id: order.target, mode: "dynamic" },
                     },
@@ -451,7 +451,7 @@ export function createMercadoPago({
   function start(channel, sale, terminal) {
     assert(
       configured(channel),
-      "Configurá Mercado Pago en el equipo principal de Pan.",
+      "Configurá Mercado Pago en el equipo principal de Dulce Ana.",
     );
     assert(
       !pending(terminal),

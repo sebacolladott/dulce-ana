@@ -211,7 +211,7 @@ export function createBackups(
       if (req.method === "GET" && req.path === "/")
         return res.json({
           managed: false,
-          message: "Administrá los respaldos desde Pan en la PC servidor.",
+          message: "Administrá los respaldos desde Dulce Ana en la PC servidor.",
         });
       return res.status(403).json({
         error:
@@ -386,7 +386,7 @@ export function createBackups(
           ...settings(),
           lastMirrorPending: false,
           lastMirrorError:
-            "El servicio se cerró antes de confirmar la segunda copia. Creá una nueva copia al abrir Pan.",
+            "El servicio se cerró antes de confirmar la segunda copia. Creá una nueva copia al abrir Dulce Ana.",
         });
       }
     },

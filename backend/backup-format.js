@@ -51,7 +51,7 @@ export function readBackup(input) {
         ["products", "customers", "sales", "shifts"].every((k) =>
           array(input[k]),
         ),
-      "No es un respaldo de Pan compatible.",
+      "No es un respaldo de Dulce Ana compatible.",
     );
     const records = [];
     const add = (kind, items) => {

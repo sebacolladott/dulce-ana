@@ -13,11 +13,11 @@ $document = [System.Drawing.Printing.PrintDocument]::new()
 try {
   $document.PrinterSettings.PrinterName = $job.printer
   if (-not $document.PrinterSettings.IsValid) { throw 'Impresora no disponible.' }
-  $document.DocumentName = 'Pan - Ticket'
+  $document.DocumentName = 'Dulce Ana - Ticket'
   $document.PrintController = [System.Drawing.Printing.StandardPrintController]::new()
   $paperWidth = [int][Math]::Round([double]$job.width / 25.4 * 100)
   $paperHeight = [int][Math]::Min(1100, [Math]::Max(200, $image.Height / $image.Width * $paperWidth + 20))
-  $document.DefaultPageSettings.PaperSize = [System.Drawing.Printing.PaperSize]::new('Pan ticket', $paperWidth, $paperHeight)
+  $document.DefaultPageSettings.PaperSize = [System.Drawing.Printing.PaperSize]::new('Dulce Ana ticket', $paperWidth, $paperHeight)
   $document.DefaultPageSettings.Margins = [System.Drawing.Printing.Margins]::new(0,0,0,0)
   $script:sourceOffset = 0
   $handler = {

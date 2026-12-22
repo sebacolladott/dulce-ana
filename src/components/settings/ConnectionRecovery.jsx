@@ -25,7 +25,7 @@ export default function ConnectionRecovery({ retry }) {
           return;
         } catch (error) {
           if (attempt === 13) {
-            throw new Error(`Pan no quedó disponible en esta PC. ${error.message}`);
+            throw new Error(`Dulce Ana no quedó disponible en esta PC. ${error.message}`);
           }
           await new Promise((resolve) => setTimeout(resolve, 750));
         }
@@ -40,14 +40,14 @@ export default function ConnectionRecovery({ retry }) {
     <div className="w-full max-w-xl space-y-4">
       {canStartLocally && (
         <section className="space-y-3 pan-panel pan-panel-body text-foreground">
-          <h3 className="font-heading font-semibold">Usar Pan en esta PC</h3>
+          <h3 className="font-heading font-semibold">Usar Dulce Ana en esta PC</h3>
           <p className="text-sm text-muted-foreground">
             Iniciá el servicio de esta app. Si querés compartir tus datos con otras
             cajas, después podés activar Red local en Configuración.
           </p>
           <Button disabled={starting} onClick={start}>
             {starting ? <LoaderCircle className="animate-spin" /> : <Laptop />}
-            {starting ? "Iniciando Pan…" : "Iniciar Pan en esta PC"}
+            {starting ? "Iniciando Dulce Ana…" : "Iniciar Dulce Ana en esta PC"}
           </Button>
           {startError && <p role="alert" className="text-sm text-destructive">{startError}</p>}
         </section>

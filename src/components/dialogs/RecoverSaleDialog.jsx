@@ -8,7 +8,7 @@ export default function RecoverSaleDialog() {
     <>
       <DialogTitle>Recuperar cobro</DialogTitle>
       <p className="text-sm text-muted-foreground">
-        Pan guardó la operación original. Consultá el resultado con el mismo
+        Dulce Ana guardó la operación original. Consultá el resultado con el mismo
         identificador para recuperar el comprobante o completar el cobro.
       </p>
       <Button disabled={busy || !saleSubmission} onClick={retryCheckout}>

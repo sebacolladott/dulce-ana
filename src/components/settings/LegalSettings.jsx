@@ -13,7 +13,7 @@ import {
 export default function LegalSettings() {
   const acceptance = readAcceptance();
   const items = [
-    { label: "Versión de PAN", value: appVersion, Icon: Info },
+    { label: "Versión de Dulce Ana", value: appVersion, Icon: Info },
     { label: "Desarrollador", value: developer, Icon: UserRound },
     { label: "Contacto legal", value: legalContact, Icon: Mail },
   ];
